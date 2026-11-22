@@ -1,0 +1,8 @@
+<!doctype html><html lang="vi"><head><meta charset="utf-8"><title>Phiếu gửi hàng Flora</title><link rel="stylesheet" href="assets/css/shipping.css"></head><body class="ship-print-page"><div class="ship-print-toolbar"><button onclick="window.print()">In / Lưu PDF</button><p>Phiếu vận chuyển mô phỏng · Mỗi phiếu 100 × 150 mm. Chọn in 100%, tắt tiêu đề/chân trang trình duyệt. Mở bản in không xác nhận giấy đã in thành công.</p></div>
+<?php foreach($labels as $o): ?><article class="ship-label">
+<header><strong>FLORA<br>DELIVERY</strong><div><?= ShippingBarcode::svg($o['tracking_code']) ?><b><?=e($o['tracking_code'])?></b><br>Đơn: <?=e($o['order_code'])?></div></header>
+<?php if($o['shipment_status']==='cancelled'): ?><h2>VẬN ĐƠN ĐÃ HỦY</h2><?php endif; ?>
+<div class="ship-label-address"><div><b>TỪ:</b><br><?=e($o['sender_name'])?><br><?=e($o['sender_phone'])?><br><?=e($o['sender_address'])?></div><div><b>ĐẾN:</b><br><?=e($o['recipient_name'])?><br><?=e($o['recipient_phone'])?><br><?=e($o['shipping_address'])?></div></div>
+<p><b>Nội dung hàng:</b></p><ol><?php foreach($o['items'] as $i): ?><li><?=e($i['product_name'])?> · <?=e($i['size_name'])?> · <?=e($i['color_name'])?> × <?= (int)$i['quantity'] ?></li><?php endforeach; ?></ol>
+<p>Ghi chú: <?=e($o['note']??'')?></p><footer><div>TIỀN THU NGƯỜI NHẬN<br><strong><?=flora_money($o['payment_method']==='cod'&&$o['payment_status']==='unpaid'?$o['total_amount']:0)?></strong></div><div>Ngày tạo: <?=e($o['created_at'])?> UTC<br>Vận chuyển mô phỏng Flora<br>Mã vạch dùng để quét nhận kiện</div></footer>
+</article><?php endforeach; ?></body></html>

@@ -1,0 +1,50 @@
+/* === BỐ CỤC THANH TOÁN QR === */
+.flora-qr {
+    max-width: 1050px;
+    margin: 0 auto;
+    padding: 48px 20px;
+}
+
+.flora-qr-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+    gap: 24px;
+}
+
+.flora-qr-card {
+    padding: 24px;
+    border: 1px solid #e2d8d2;
+    border-radius: 14px;
+    background: #fffaf7;
+}
+
+.flora-qr-card dl {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 12px;
+    margin: 20px 0;
+}
+
+.flora-qr-card dd {
+    margin: 0;
+    overflow-wrap: anywhere;
+}
+
+.flora-qr-image {
+    display: block;
+    max-width: 100%;
+    height: auto;
+    margin: 16px auto;
+}
+
+.flora-qr strong {
+    color: #854848;
+}
+
+/* === ĐIỆN THOẠI === */
+@media (max-width: 700px) {
+    .flora-qr-grid {
+        grid-template-columns: 1fr;
+    }
+}

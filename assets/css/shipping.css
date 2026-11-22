@@ -1,0 +1,160 @@
+.ship-scan video {
+    width: 100%;
+    max-width: 440px;
+}
+
+/* === 4. BẢNG DANH SÁCH VẬN ĐƠN === */
+.ship-scroll {
+    overflow-x: auto;
+    margin-top: 18px;
+}
+
+.ship-scroll table {
+    border-collapse: collapse;
+    width: 100%;
+    min-width: 900px;
+    background: white;
+}
+
+.ship-scroll td, .ship-scroll th {
+    padding: 16px 12px;
+    text-align: left;
+    border-bottom: 1px solid #e9e5e0;
+    vertical-align: top;
+}
+
+.ship-scroll th {
+    background: #f5f2ef;
+}
+
+.ship-scroll td form {
+    display: grid;
+    gap: 6px;
+}
+
+.ship-status {
+    color: #964f4f;
+    font-weight: bold;
+}
+
+/* === 5. TRANG IN VÀ THANH CÔNG CỤ === */
+.ship-print-page {
+    background: #eee;
+    font-family: Arial,sans-serif;
+    margin: 0;
+}
+
+.ship-print-toolbar {
+    padding: 20px;
+    text-align: center;
+}
+
+/* === 6. KHUNG PHIẾU GIAO HÀNG === */
+.ship-label {
+    box-sizing: border-box;
+    width: 100mm;
+    min-height: 150mm;
+    padding: 4mm;
+    background: white;
+    margin: 10mm auto;
+    border: 1px solid black;
+    font-size: 10px;
+    overflow-wrap: anywhere;
+}
+
+/* === 7. THÔNG TIN TRÊN PHIẾU === */
+.ship-label header {
+    position: static;
+    display: flex;
+    gap: 4mm;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px dashed;
+    padding-bottom: 3mm;
+}
+
+.ship-label header strong {
+    font-size: 17px;
+}
+
+.ship-label header div {
+    width: 64mm;
+    text-align: center;
+}
+
+.ship-label svg {
+    width: 100%;
+    height: 16mm;
+    fill: black;
+}
+
+.ship-label-address {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3mm;
+    padding: 3mm 0;
+    border-bottom: 1px dashed;
+}
+
+.ship-label ol {
+    padding-left: 4mm;
+}
+
+.ship-label li {
+    margin-bottom: 2mm;
+}
+
+.ship-label footer {
+    margin-top: 6mm;
+    border-top: 1px dashed;
+    padding-top: 3mm;
+    display: grid;
+    gap: 3mm;
+}
+
+.ship-label footer strong {
+    font-size: 22px;
+}
+
+/* === 8. KHỔ GIẤY VÀ CHẾ ĐỘ IN === */
+@page {
+    size: 100mm 150mm;
+    margin: 4mm;
+}
+
+@media print {
+    .ship-print-toolbar {
+        display: none;
+    }
+
+    .ship-print-page {
+        background: white;
+    }
+
+    .ship-label {
+        width: 92mm;
+        min-height: 0;
+        margin: 0;
+        border: 0;
+        padding: 0;
+        break-after: page;
+        break-inside: avoid;
+    }
+
+    .ship-label:last-child {
+        break-after: auto;
+    }
+
+}
+
+/* === 9. GIAO DIỆN ĐIỆN THOẠI === */
+@media (max-width: 600px) {
+    .flora-shipping {
+        padding: 16px;
+    }
+
+    .ship-filter {
+        align-items: stretch;
+        flex-direction: column;
+    }
+}

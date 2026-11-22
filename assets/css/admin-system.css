@@ -1,0 +1,733 @@
+/* =====================================================================
+   FLORA ADMIN — hệ thống giao diện thống nhất
+   ===================================================================== */
+
+body.flora-admin {
+    --ad-brand: #754840;
+    --ad-brand-hover: #5f3a34;
+    --ad-brand-deep: #583b25;
+    --ad-brand-soft: #f3ebe7;
+    --ad-ink: #242424;
+    --ad-muted: #6a625d;
+    --ad-bg: #f7f4f1;
+    --ad-surface: #ffffff;
+    --ad-surface-alt: #faf6f3;
+    --ad-line: #e3d9d1;
+    --ad-line-soft: #eee7e1;
+    --ad-success: #2e7d4f;  --ad-success-bg: #eaf5ee;
+    --ad-warning: #8a6100;  --ad-warning-bg: #fff6df;
+    --ad-danger:  #b3362d;  --ad-danger-bg:  #fdeeec;
+    --ad-info:    #3f5f7a;  --ad-info-bg:    #eaf1f7;
+
+    /* Chữ: một thang cho toàn bộ trang quản trị */
+    --ad-fs-xs: 12px;     /* nhãn in hoa, chú thích nhỏ */
+    --ad-fs-sm: 13px;     /* chữ phụ, ghi chú trong bảng */
+    --ad-fs-base: 14px;   /* nội dung, ô nhập, bảng */
+    --ad-fs-md: 16px;     /* tiêu đề thẻ */
+    --ad-fs-lg: 20px;     /* tiêu đề mục lớn */
+    --ad-fs-kpi: 28px;    /* số liệu chính */
+    --ad-fs-h1: clamp(24px, 1.2vw + 16px, 30px);
+
+    /* Bo góc: ít bo */
+    --ad-r: 4px;          /* nút, ô nhập, nhãn trạng thái */
+    --ad-r-lg: 6px;       /* thẻ, bảng, khung */
+
+    --ad-shadow: 0 1px 2px rgba(60, 40, 30, .05);
+
+    margin: 0;
+    background: var(--ad-bg);
+    color: var(--ad-ink);
+    font: 400 var(--ad-fs-base)/1.55 var(--fb);
+    -webkit-font-smoothing: antialiased;
+}
+
+/* ---------- Khung & thanh bên ---------- */
+body.flora-admin .admin-shell { align-items: stretch; min-height: 100vh; }
+body.flora-admin .admin-content { background: var(--ad-bg); padding: 0; min-width: 0; }
+
+body.flora-admin .admin-sidebar {
+    position: sticky;
+    top: 0;
+    align-self: start;
+    height: 100vh;
+    overflow-y: auto;
+    background: var(--ad-surface);
+    border-right: 1px solid var(--ad-line);
+    box-shadow: none;
+}
+body.flora-admin .admin-sidebar-label {
+    color: var(--ad-muted);
+    font-size: var(--ad-fs-xs);
+    font-weight: 700;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+}
+body.flora-admin .admin-menu-link {
+    border-radius: var(--ad-r);
+    color: #4a423d;
+    font-size: var(--ad-fs-base);
+    font-weight: 500;
+    box-shadow: none;
+}
+body.flora-admin .admin-menu-link:hover { background: var(--ad-brand-soft); color: var(--ad-brand); }
+body.flora-admin .admin-menu-link.is-active,
+body.flora-admin .admin-menu-link[aria-current="page"] {
+    background: var(--ad-brand);
+    color: #fff;
+    font-weight: 600;
+    box-shadow: none;
+}
+body.flora-admin .admin-menu-link.is-active .admin-menu-icon,
+body.flora-admin .admin-menu-link.is-active .admin-menu-icon * { color: #fff; stroke: currentColor; }
+body.flora-admin .admin-menu-text { font-size: var(--ad-fs-base); }
+body.flora-admin .admin-sidebar-collapse {
+    border: 1px solid var(--ad-line);
+    border-radius: var(--ad-r);
+    background: var(--ad-surface);
+    box-shadow: none;
+}
+
+/* ---------- Khung nội dung chung cho mọi loại trang ---------- */
+body.flora-admin .admin-management,
+body.flora-admin .flora-dashboard,
+body.flora-admin .flora-reports,
+body.flora-admin .flora-shipping {
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: clamp(20px, 2.4vw, 32px);
+    background: transparent;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+    min-height: 0;
+    font-family: var(--fb);
+    color: var(--ad-ink);
+}
+/* Trang biểu mẫu: khung trắng cùng độ rộng, cùng đường viền với các thẻ khác */
+body.flora-admin .admin-content > .admin-card,
+body.flora-admin .admin-content > .tv1-staff,
+body.flora-admin .admin-content > .tv3-catalog {
+    max-width: calc(1440px - 2 * clamp(20px, 2.4vw, 32px));
+    margin: clamp(20px, 2.4vw, 32px) auto;
+}
+@media (max-width: 1500px) {
+    body.flora-admin .admin-content > .admin-card,
+    body.flora-admin .admin-content > .tv1-staff,
+    body.flora-admin .admin-content > .tv3-catalog {
+        margin-inline: clamp(20px, 2.4vw, 32px);
+    }
+}
+
+/* ---------- Tiêu đề trang ---------- */
+body.flora-admin .admin-page-head,
+body.flora-admin .dashboard-heading,
+body.flora-admin .report-header,
+body.flora-admin .flora-reports > header {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 16px 24px;
+    margin: 0 0 20px;
+}
+body.flora-admin h1,
+body.flora-admin .admin-page-head h1,
+body.flora-admin .dashboard-heading h1,
+body.flora-admin .admin-card h1,
+body.flora-admin .tv3-catalog h1,
+body.flora-admin .tv1-staff h1,
+body.flora-admin .flora-shipping h1,
+body.flora-admin .flora-reports h1 {
+    margin: 2px 0 4px;
+    color: var(--ad-ink);
+    font-family: var(--fh);
+    font-size: var(--ad-fs-h1);
+    font-weight: 600;
+    letter-spacing: 0;
+    line-height: 1.25;
+}
+body.flora-admin .admin-page-head > div > p:last-child,
+body.flora-admin .dashboard-heading p,
+body.flora-admin .flora-reports header p {
+    margin: 0;
+    color: var(--ad-muted);
+    font-size: var(--ad-fs-base);
+}
+body.flora-admin .admin-page-eyebrow,
+body.flora-admin .report-eyebrow,
+body.flora-admin .dashboard-panel-kicker,
+body.flora-admin .dashboard-kicker {
+    margin: 0 0 4px;
+    color: var(--ad-brand);
+    font-size: var(--ad-fs-xs);
+    font-weight: 700;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+}
+
+/* Tiêu đề mục / thẻ */
+body.flora-admin h2,
+body.flora-admin .admin-list-toolbar h2,
+body.flora-admin .dashboard-panel-heading h2,
+body.flora-admin .report-section-heading h2,
+body.flora-admin .report-panel h2,
+body.flora-admin .tv3-catalog h2 {
+    margin: 0;
+    color: var(--ad-ink);
+    font-family: var(--fh);
+    font-size: var(--ad-fs-md);
+    font-weight: 600;
+    letter-spacing: 0;
+    line-height: 1.35;
+}
+body.flora-admin .tv3-catalog h2 { margin-top: 24px; font-size: var(--ad-fs-md); }
+body.flora-admin .admin-list-toolbar p,
+body.flora-admin .report-section-heading p,
+body.flora-admin .report-panel p { margin: 2px 0 0; color: var(--ad-muted); font-size: var(--ad-fs-sm); }
+
+/* ---------- Thẻ / khung ---------- */
+body.flora-admin .admin-management-panel,
+body.flora-admin .admin-card,
+body.flora-admin .tv1-staff,
+body.flora-admin .dashboard-panel,
+body.flora-admin .dashboard-stat,
+body.flora-admin .report-panel,
+body.flora-admin .report-kpi,
+body.flora-admin .report-filter,
+body.flora-admin .report-summary,
+body.flora-admin .admin-summary-grid article,
+body.flora-admin .flora-shipping .ship-card,
+body.flora-admin .flora-shipping .ship-scan {
+    background: var(--ad-surface);
+    border: 1px solid var(--ad-line);
+    border-radius: var(--ad-r-lg);
+    box-shadow: var(--ad-shadow);
+}
+body.flora-admin .admin-management-panel { padding: 0; overflow: hidden; }
+body.flora-admin .admin-card,
+body.flora-admin .tv1-staff { padding: clamp(18px, 2.2vw, 28px); }
+
+/* Thẻ số liệu (cùng một kiểu ở mọi trang) */
+body.flora-admin .admin-summary-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 16px;
+    margin: 0 0 20px;
+}
+body.flora-admin .admin-summary-grid article { display: grid; gap: 4px; padding: 16px 18px; }
+body.flora-admin .admin-summary-grid article span { color: var(--ad-muted); font-size: var(--ad-fs-base); font-weight: 600; }
+body.flora-admin .admin-summary-grid article strong {
+    color: var(--ad-ink);
+    font-family: var(--fh);
+    font-size: var(--ad-fs-kpi);
+    font-weight: 600;
+    line-height: 1.2;
+    letter-spacing: 0;
+}
+body.flora-admin .admin-summary-grid article small { color: var(--ad-muted); font-size: var(--ad-fs-sm); }
+body.flora-admin .admin-summary-grid article.is-warning { border-left: 3px solid var(--ad-warning); background: var(--ad-surface); }
+body.flora-admin .admin-summary-grid article.is-warning strong { color: var(--ad-warning); }
+body.flora-admin .admin-summary-grid article.is-success { border-left: 3px solid var(--ad-success); background: var(--ad-surface); }
+body.flora-admin .admin-summary-grid article.is-success strong { color: var(--ad-success); }
+body.flora-admin .admin-summary-grid article.is-muted { background: var(--ad-surface); }
+
+/* ---------- Thanh công cụ danh sách ---------- */
+body.flora-admin .admin-list-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px 16px;
+    padding: 16px 20px;
+    border-bottom: 1px solid var(--ad-line-soft);
+    background: var(--ad-surface);
+}
+body.flora-admin .admin-filter-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: 12px 16px;
+    padding: 14px 20px;
+    border-bottom: 1px solid var(--ad-line-soft);
+    background: var(--ad-surface-alt);
+}
+body.flora-admin .admin-filter-bar label,
+body.flora-admin .admin-search {
+    display: grid;
+    gap: 4px;
+    color: var(--ad-muted);
+    font-size: var(--ad-fs-sm);
+    font-weight: 600;
+}
+body.flora-admin .admin-filter-bar .admin-filter-check { display: flex; align-items: center; gap: 8px; font-size: var(--ad-fs-base); font-weight: 500; color: var(--ad-ink); }
+body.flora-admin .admin-bulk-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 20px;
+    border-bottom: 1px solid var(--ad-line-soft);
+    color: var(--ad-muted);
+    font-size: var(--ad-fs-sm);
+}
+body.flora-admin .admin-bulk-toolbar summary { color: var(--ad-brand); font-size: var(--ad-fs-base); font-weight: 600; cursor: pointer; }
+body.flora-admin .admin-list-footnote { margin: 0; padding: 12px 20px; border-top: 1px solid var(--ad-line-soft); color: var(--ad-muted); font-size: var(--ad-fs-sm); }
+
+/* ---------- Ô nhập ---------- */
+body.flora-admin input:not([type="checkbox"]):not([type="radio"]):not([type="file"]):not([type="hidden"]):not([type="range"]),
+body.flora-admin select,
+body.flora-admin textarea {
+    min-height: 40px;
+    padding: 8px 12px;
+    border: 1px solid #d6cbc3;
+    border-radius: var(--ad-r);
+    background: var(--ad-surface);
+    color: var(--ad-ink);
+    font: 400 var(--ad-fs-base)/1.4 var(--fb);
+    box-shadow: none;
+}
+body.flora-admin textarea { min-height: 96px; }
+body.flora-admin input::placeholder,
+body.flora-admin textarea::placeholder { color: #8c837d; opacity: 1; }
+body.flora-admin input:focus,
+body.flora-admin select:focus,
+body.flora-admin textarea:focus {
+    border-color: var(--ad-brand);
+    outline: 2px solid rgba(117, 72, 64, .22);
+    outline-offset: 0;
+}
+body.flora-admin input[type="checkbox"],
+body.flora-admin input[type="radio"] { accent-color: var(--ad-brand); }
+body.flora-admin label { font-size: var(--ad-fs-base); }
+
+/* ---------- Nút ---------- */
+body.flora-admin .admin-primary-action,
+body.flora-admin .admin-filter-bar button,
+body.flora-admin .admin-bulk-toolbar > button,
+body.flora-admin .admin-bulk-fields button,
+body.flora-admin .tv3-catalog button,
+body.flora-admin .tv3-catalog .tv3-button,
+body.flora-admin .report-button,
+body.flora-admin .tv1-staff .btn,
+body.flora-admin .admin-form-actions .admin-primary-action,
+body.flora-admin .admin-form-actions button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    min-height: 40px;
+    padding: 0 16px;
+    border: 1px solid var(--ad-brand);
+    border-radius: var(--ad-r);
+    background: var(--ad-brand);
+    color: #fff !important;
+    font: 600 var(--ad-fs-base)/1.2 var(--fb);
+    letter-spacing: 0;
+    text-decoration: none;
+    white-space: nowrap;
+    cursor: pointer;
+    box-shadow: none;
+    transition: background-color .15s, border-color .15s, color .15s;
+}
+body.flora-admin .admin-primary-action:hover,
+body.flora-admin .admin-filter-bar button:hover,
+body.flora-admin .admin-bulk-toolbar > button:hover,
+body.flora-admin .tv3-catalog button:not(:disabled):hover,
+body.flora-admin .tv3-catalog .tv3-button:hover,
+body.flora-admin .report-button:hover,
+body.flora-admin .tv1-staff .btn:hover { background: var(--ad-brand-hover); border-color: var(--ad-brand-hover); }
+body.flora-admin .admin-primary-action.is-light,
+body.flora-admin .report-button.is-light,
+body.flora-admin .report-button.secondary,
+body.flora-admin .tv3-catalog button.is-subtle,
+body.flora-admin .tv3-catalog .inline button {
+    background: var(--ad-surface);
+    border-color: #cdbfb6;
+    color: var(--ad-brand) !important;
+}
+body.flora-admin .admin-primary-action.is-light:hover,
+body.flora-admin .report-button.is-light:hover,
+body.flora-admin .tv3-catalog button.is-subtle:hover { background: var(--ad-brand-soft); border-color: var(--ad-brand); }
+body.flora-admin button:disabled,
+body.flora-admin .admin-primary-action[aria-disabled="true"] { opacity: .55; cursor: not-allowed; }
+body.flora-admin :is(a, button, summary, input, select, textarea):focus-visible { outline: 2px solid var(--ad-brand); outline-offset: 2px; }
+
+/* Nút thao tác nhỏ trong bảng */
+body.flora-admin .admin-row-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+body.flora-admin .admin-row-actions form { margin: 0; display: inline-flex; }
+body.flora-admin .admin-row-actions a,
+body.flora-admin .admin-row-actions button,
+body.flora-admin .admin-row-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 32px;
+    padding: 0 10px;
+    border: 1px solid #d6cbc3;
+    border-radius: var(--ad-r);
+    background: var(--ad-surface);
+    color: var(--ad-brand) !important;
+    font: 600 var(--ad-fs-sm)/1.2 var(--fb);
+    text-decoration: none;
+    cursor: pointer;
+    box-shadow: none;
+}
+body.flora-admin .admin-row-actions a:hover,
+body.flora-admin .admin-row-actions button:hover,
+body.flora-admin .admin-row-link:hover { background: var(--ad-brand-soft); border-color: var(--ad-brand); }
+body.flora-admin .admin-row-actions .is-subtle { color: var(--ad-muted) !important; }
+body.flora-admin .admin-strong-link { color: var(--ad-brand); font-weight: 700; text-decoration: none; }
+body.flora-admin .admin-strong-link:hover { text-decoration: underline; }
+
+/* ---------- Bảng ---------- */
+body.flora-admin .admin-data-scroll,
+body.flora-admin .tv3-scroll,
+body.flora-admin .ship-scroll { overflow-x: auto; }
+body.flora-admin .admin-data-table,
+body.flora-admin .tv3-catalog table,
+body.flora-admin .flora-shipping table,
+body.flora-admin .report-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: var(--ad-fs-base);
+    background: var(--ad-surface);
+}
+body.flora-admin .admin-data-table th,
+body.flora-admin .tv3-catalog table th,
+body.flora-admin .flora-shipping table th,
+body.flora-admin .report-table th {
+    padding: 12px 16px;
+    border-bottom: 1px solid var(--ad-line);
+    background: var(--ad-surface-alt);
+    color: var(--ad-muted);
+    font-size: var(--ad-fs-xs);
+    font-weight: 700;
+    letter-spacing: .06em;
+    text-align: left;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+body.flora-admin .admin-data-table td,
+body.flora-admin .tv3-catalog table td,
+body.flora-admin .flora-shipping table td,
+body.flora-admin .report-table td {
+    padding: 12px 16px;
+    border-bottom: 1px solid var(--ad-line-soft);
+    color: var(--ad-ink);
+    font-size: var(--ad-fs-base);
+    vertical-align: middle;
+}
+body.flora-admin .admin-data-table tbody tr:hover > td,
+body.flora-admin .tv3-catalog tbody tr:hover > td { background: #fcf9f7; }
+body.flora-admin .admin-data-table td strong { font-weight: 600; }
+body.flora-admin .admin-cell-note,
+body.flora-admin .admin-data-table td small { display: block; margin-top: 2px; color: var(--ad-muted); font-size: var(--ad-fs-sm); font-weight: 400; }
+body.flora-admin .admin-empty-cell,
+body.flora-admin .admin-empty-state { padding: 32px 16px; color: var(--ad-muted); text-align: center; font-size: var(--ad-fs-base); }
+body.flora-admin .admin-empty-state { display: grid; gap: 4px; }
+body.flora-admin .admin-empty-state strong { color: var(--ad-ink); font-size: var(--ad-fs-md); }
+body.flora-admin .admin-product-cell { display: flex; align-items: center; gap: 12px; }
+body.flora-admin .admin-product-cell img {
+    width: 44px; height: 44px; object-fit: cover;
+    border: 1px solid var(--ad-line); border-radius: var(--ad-r); background: var(--ad-surface-alt);
+}
+
+/* ---------- Nhãn trạng thái ---------- */
+body.flora-admin .admin-state,
+body.flora-admin .admin-status,
+body.flora-admin .ship-status,
+body.flora-admin .dashboard-status-badge,
+body.flora-admin .dashboard-pill,
+body.flora-admin .report-change {
+    display: inline-flex;
+    align-items: center;
+    padding: 3px 10px;
+    border-radius: var(--ad-r);
+    background: var(--ad-brand-soft);
+    color: var(--ad-brand);
+    font-size: var(--ad-fs-sm);
+    font-weight: 600;
+    line-height: 1.4;
+    white-space: nowrap;
+}
+body.flora-admin .admin-state.is-active,
+body.flora-admin .status-completed,
+body.flora-admin .admin-state.completed,
+body.flora-admin .admin-state.paid,
+body.flora-admin .admin-state.success { background: var(--ad-success-bg); color: var(--ad-success); }
+body.flora-admin .status-pending,
+body.flora-admin .status-confirmed,
+body.flora-admin .admin-state.pending,
+body.flora-admin .admin-state.confirmed,
+body.flora-admin .admin-state.is-warning { background: var(--ad-warning-bg); color: var(--ad-warning); }
+body.flora-admin .status-shipping,
+body.flora-admin .admin-state.shipping { background: var(--ad-info-bg); color: var(--ad-info); }
+body.flora-admin .status-cancelled,
+body.flora-admin .admin-state.cancelled,
+body.flora-admin .admin-state.failed,
+body.flora-admin .admin-state.is-inactive { background: #f1ece8; color: #6a625d; }
+
+/* ---------- Biểu mẫu ---------- */
+body.flora-admin .admin-form-section { margin: 0 0 24px; padding: 0 0 20px; border-bottom: 1px solid var(--ad-line-soft); }
+body.flora-admin .admin-form-section h2 { margin-bottom: 12px; }
+body.flora-admin .admin-form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
+body.flora-admin .admin-form-field,
+body.flora-admin .tv3-catalog label,
+body.flora-admin .tv1-form label { display: grid; gap: 6px; color: var(--ad-ink); font-size: var(--ad-fs-base); font-weight: 600; }
+body.flora-admin .admin-form-field small,
+body.flora-admin .tv3-catalog small { color: var(--ad-muted); font-size: var(--ad-fs-sm); font-weight: 400; }
+body.flora-admin .admin-form-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 8px; }
+body.flora-admin .admin-inline-error,
+body.flora-admin .notice.error { padding: 10px 14px; border: 1px solid #efc4bf; border-radius: var(--ad-r); background: var(--ad-danger-bg); color: var(--ad-danger); font-size: var(--ad-fs-base); }
+body.flora-admin .tv3-catalog .tv3-nav { display: flex; flex-wrap: wrap; gap: 4px 20px; margin: 0 0 20px; padding-bottom: 12px; border-bottom: 1px solid var(--ad-line-soft); }
+body.flora-admin .tv3-catalog a { color: var(--ad-brand); font-weight: 500; text-decoration: none; }
+body.flora-admin .tv3-catalog a:hover { text-decoration: underline; }
+body.flora-admin .tv3-catalog form:not(.inline) { display: grid; gap: 16px; max-width: 640px; border: 0; padding: 0; background: transparent; }
+
+/* Báo cáo: gốc trang cũng là .admin-card, bỏ khung trắng lồng để cùng bố cục với các trang khác */
+body.flora-admin .admin-card.flora-reports,
+body.flora-admin .admin-content > .admin-card.flora-reports {
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: clamp(20px, 2.4vw, 32px);
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+    overflow: visible;
+}
+body.flora-admin .flora-reports .report-kpi,
+body.flora-admin .flora-reports .report-panel,
+body.flora-admin .flora-reports .report-filter,
+body.flora-admin .flora-reports .report-controls {
+    background: var(--ad-surface);
+    border: 1px solid var(--ad-line);
+    border-radius: var(--ad-r-lg);
+    box-shadow: var(--ad-shadow);
+}
+body.flora-admin .flora-reports .report-summary { background: var(--ad-brand-soft); border: 1px solid var(--ad-line); border-radius: var(--ad-r-lg); }
+body.flora-admin .flora-reports h1 { font-size: var(--ad-fs-h1); font-weight: 600; }
+body.flora-admin .flora-reports h2 { font-size: var(--ad-fs-md); font-weight: 600; }
+
+/* Biểu mẫu kiểu tv3: ô nhập rộng đủ khung, nút soạn thảo là nút phụ */
+body.flora-admin .tv3-catalog input:not([type="checkbox"]):not([type="radio"]):not([type="file"]),
+body.flora-admin .tv3-catalog select,
+body.flora-admin .tv3-catalog textarea { display: block; width: 100%; max-width: 100%; box-sizing: border-box; }
+body.flora-admin .admin-editor-controls { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 8px; }
+body.flora-admin .admin-editor-controls button {
+    min-height: 32px;
+    padding: 0 12px;
+    background: var(--ad-surface);
+    border-color: #cdbfb6;
+    color: var(--ad-brand) !important;
+    font-size: var(--ad-fs-sm);
+}
+body.flora-admin .admin-editor-controls button:hover { background: var(--ad-brand-soft) !important; border-color: var(--ad-brand) !important; }
+
+/* ---------- Vận chuyển (markup thô: gắn kiểu cho cùng hệ giao diện) ---------- */
+body.flora-admin .flora-shipping { display: block; }
+body.flora-admin .flora-shipping > p { margin: 0 0 12px; color: var(--ad-muted); font-size: var(--ad-fs-base); }
+body.flora-admin .flora-shipping > p a { color: var(--ad-brand); font-weight: 600; }
+body.flora-admin .ship-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0; }
+body.flora-admin .ship-tabs a {
+    padding: 8px 14px;
+    border: 1px solid var(--ad-line);
+    border-radius: var(--ad-r);
+    background: var(--ad-surface);
+    color: var(--ad-ink);
+    font-size: var(--ad-fs-base);
+    font-weight: 500;
+    text-decoration: none;
+}
+body.flora-admin .ship-tabs a:hover { border-color: var(--ad-brand); color: var(--ad-brand); }
+body.flora-admin .ship-tabs a[aria-current="page"] { border-color: var(--ad-brand); background: var(--ad-brand); color: #fff; font-weight: 600; }
+body.flora-admin .ship-filter,
+body.flora-admin .ship-scan {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: 12px 16px;
+    margin: 0 0 16px;
+    padding: 16px 20px;
+    background: var(--ad-surface);
+    border: 1px solid var(--ad-line);
+    border-radius: var(--ad-r-lg);
+    box-shadow: var(--ad-shadow);
+}
+body.flora-admin .ship-filter label,
+body.flora-admin .ship-scan label { display: grid; gap: 4px; color: var(--ad-muted); font-size: var(--ad-fs-sm); font-weight: 600; }
+body.flora-admin .ship-scan p { flex-basis: 100%; margin: 0; color: var(--ad-muted); font-size: var(--ad-fs-sm); }
+body.flora-admin .flora-shipping button {
+    min-height: 40px;
+    padding: 0 16px;
+    border: 1px solid var(--ad-brand);
+    border-radius: var(--ad-r);
+    background: var(--ad-brand);
+    color: #fff;
+    font: 600 var(--ad-fs-base)/1.2 var(--fb);
+    cursor: pointer;
+}
+body.flora-admin .flora-shipping button:hover { background: var(--ad-brand-hover); border-color: var(--ad-brand-hover); }
+body.flora-admin .ship-scroll { margin-top: 12px; background: var(--ad-surface); border: 1px solid var(--ad-line); border-radius: var(--ad-r-lg); box-shadow: var(--ad-shadow); }
+body.flora-admin .ship-scroll table { min-width: 900px; }
+body.flora-admin .ship-scroll td, body.flora-admin .ship-scroll th { padding: 12px 16px; vertical-align: top; }
+body.flora-admin .ship-scroll td button {
+    min-height: 32px;
+    padding: 0 10px;
+    margin-top: 6px;
+    background: var(--ad-surface);
+    border-color: #cdbfb6;
+    color: var(--ad-brand);
+    font-size: var(--ad-fs-sm);
+}
+body.flora-admin .ship-scroll td button:hover { background: var(--ad-brand-soft); color: var(--ad-brand); }
+body.flora-admin .ship-scroll td a { color: var(--ad-brand); font-weight: 600; }
+body.flora-admin .ship-scroll td small { color: var(--ad-muted); font-size: var(--ad-fs-sm); }
+body.flora-admin .ship-status { margin: 4px 0; }
+
+/* ---------- Thông báo ---------- */
+body.flora-admin .flash-message,
+body.flora-admin .notice { border-radius: var(--ad-r); font-size: var(--ad-fs-base); }
+
+/* ---------- Tổng quan & Báo cáo ---------- */
+body.flora-admin .dashboard-stat-grid,
+body.flora-admin .report-kpi-grid { gap: 16px; }
+body.flora-admin .dashboard-stat,
+body.flora-admin .report-kpi,
+body.flora-admin .dashboard-panel,
+body.flora-admin .report-panel { padding: 18px 20px; }
+body.flora-admin .dashboard-stat-primary { background: var(--ad-brand); border-color: var(--ad-brand); color: #fff; }
+body.flora-admin .dashboard-stat-primary * { color: inherit; }
+body.flora-admin .dashboard-stat-primary .dashboard-growth { background: rgba(255, 255, 255, .2); color: #fff; }
+body.flora-admin .dashboard-stat strong,
+body.flora-admin .dashboard-stat-value,
+body.flora-admin .report-kpi-value {
+    font-family: var(--fh);
+    font-size: var(--ad-fs-kpi);
+    font-weight: 600;
+    letter-spacing: 0;
+    line-height: 1.2;
+}
+body.flora-admin .dashboard-empty,
+body.flora-admin .report-empty { color: var(--ad-muted); font-size: var(--ad-fs-base); }
+body.flora-admin .dashboard-stat-icon { border-radius: var(--ad-r); background: var(--ad-brand-soft); color: var(--ad-brand); }
+body.flora-admin .dashboard-stat-primary .dashboard-stat-icon { background: rgba(255, 255, 255, .18); color: #fff; }
+
+/* Chân trang */
+body.flora-admin .admin-page-footer {
+    margin: 0 auto;
+    padding: 16px clamp(20px, 2.4vw, 32px) 24px;
+    max-width: 1440px;
+    border-top: 1px solid var(--ad-line);
+    background: transparent;
+    color: var(--ad-muted);
+    font-size: var(--ad-fs-sm);
+}
+
+/* ---------- Màn hình nhỏ ---------- */
+@media (max-width: 980px) {
+    /* Thanh bên trượt ra từ cạnh trái (khớp với admin.js: lớp is-mobile-open) */
+    body.flora-admin .admin-sidebar {
+        position: fixed;
+        top: 0;
+        left: 0;
+        z-index: 50;
+        width: 248px;
+        height: 100vh;
+        transform: translateX(-105%);
+        box-shadow: 8px 0 24px rgba(40, 30, 25, .14);
+        transition: transform .2s ease;
+    }
+    body.flora-admin .admin-sidebar.is-mobile-open { transform: translateX(0); }
+    body.flora-admin .admin-mobile-menu {
+        border: 1px solid var(--ad-line);
+        border-radius: var(--ad-r);
+        background: var(--ad-surface);
+        color: var(--ad-brand);
+        box-shadow: var(--ad-shadow);
+    }
+    body.flora-admin .admin-page-head { padding-left: 52px; }
+    body.flora-admin .dashboard-heading { padding-left: 52px; }
+    body.flora-admin .admin-page-head { align-items: flex-start; }
+    body.flora-admin .admin-list-toolbar,
+    body.flora-admin .admin-filter-bar { padding-inline: 16px; }
+}
+@media (prefers-reduced-motion: reduce) {
+    body.flora-admin * { transition: none !important; animation: none !important; }
+}
+
+/* Trang chi tiết (đơn hàng...): đoạn văn gọn, tiêu đề mục có khoảng cách rõ */
+body.flora-admin .tv3-catalog > p,
+body.flora-admin .tv3-catalog > section > p { margin: 0 0 8px; line-height: 1.6; }
+body.flora-admin .tv3-catalog > h2 { margin-top: 28px; margin-bottom: 12px; padding-top: 20px; border-top: 1px solid var(--ad-line-soft); }
+
+/* Coupon create and edit share the same field grid. */
+body.flora-admin .admin-coupon-form {
+    --coupon-form-inset: clamp(16px, 3vw, 32px);
+}
+
+body.flora-admin .admin-coupon-form > .admin-form-section {
+    margin: 0;
+    padding: 24px var(--coupon-form-inset);
+}
+
+body.flora-admin .admin-coupon-form .admin-form-section h2 {
+    margin: 0 0 16px;
+    font-family: inherit;
+    font-size: 1rem;
+    line-height: 1.4;
+}
+
+body.flora-admin .admin-coupon-form .admin-form-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px 24px;
+    align-items: start;
+}
+
+body.flora-admin .admin-coupon-form .admin-form-field {
+    gap: 8px;
+    line-height: 1.4;
+}
+
+body.flora-admin .admin-coupon-form .admin-coupon-field-label {
+    color: inherit;
+}
+
+body.flora-admin .admin-coupon-form .admin-coupon-required {
+    color: var(--ad-danger);
+    text-decoration: none;
+}
+
+body.flora-admin .admin-coupon-form .admin-form-field > input,
+body.flora-admin .admin-coupon-form .admin-form-field > select {
+    box-sizing: border-box;
+    width: 100%;
+    min-width: 0;
+    min-height: 44px;
+}
+
+body.flora-admin .admin-coupon-form .admin-form-status {
+    max-width: calc((100% - 24px) / 2);
+}
+
+body.flora-admin .admin-coupon-form .admin-coupon-section-hint {
+    margin: -8px 0 16px;
+    color: var(--ad-muted);
+    font-size: var(--ad-fs-sm);
+}
+
+body.flora-admin .admin-coupon-form > .admin-form-actions {
+    margin: 0;
+    padding: 16px var(--coupon-form-inset);
+    justify-content: flex-end;
+    gap: 10px;
+}
+
+@media (max-width: 700px) {
+    body.flora-admin .admin-coupon-form .admin-form-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    body.flora-admin .admin-coupon-form .admin-form-status {
+        max-width: none;
+    }
+}

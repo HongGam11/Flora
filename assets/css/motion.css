@@ -1,0 +1,666 @@
+@view-transition {
+    navigation: auto;
+}
+
+::view-transition-old(root) {
+    animation: flora-page-out .18s ease both;
+}
+
+::view-transition-new(root) {
+    animation: flora-page-in .3s cubic-bezier(.2, .7, .2, 1) both;
+}
+
+@keyframes flora-page-out {
+    to { opacity: 0; }
+}
+
+@keyframes flora-page-in {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes flora-notice-in {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes flora-cart-count-pop {
+    0% { transform: scale(.85); }
+    65% { transform: scale(1.14); }
+    100% { transform: scale(1); }
+}
+
+.flora-alert {
+    animation: flora-notice-in .42s cubic-bezier(.2, .7, .2, 1) both;
+}
+
+#cart-toast {
+    transition: opacity .28s ease, transform .28s cubic-bezier(.2, .7, .2, 1);
+}
+
+#cart-count.is-updated {
+    animation: flora-cart-count-pop .42s cubic-bezier(.2, .7, .2, 1) both;
+}
+
+.flora-site-footer.reveal-pending,
+.flora-admin .admin-content > .admin-card.reveal-pending,
+.flora-admin .admin-page-footer.reveal-pending {
+    opacity: 0;
+    transform: translateY(14px);
+    transition: opacity .55s cubic-bezier(.2, .7, .2, 1),
+        transform .55s cubic-bezier(.2, .7, .2, 1);
+}
+
+.flora-site-footer.is-visible,
+.flora-admin .admin-content > .admin-card.is-visible,
+.flora-admin .admin-page-footer.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+button:not(:disabled),
+a.btn,
+a.button,
+.tv3-button,
+.admin-menu-link {
+    transition: color .22s ease, background-color .22s ease,
+        border-color .22s ease, box-shadow .22s ease,
+        transform .18s cubic-bezier(.2, .7, .2, 1);
+}
+
+button:not(:disabled):active,
+a.btn:active,
+a.button:active,
+.tv3-button:active {
+    transform: translateY(1px) scale(.99);
+}
+
+.search-form,
+.search-form input.fc {
+    transition: border-color .24s ease, width .32s cubic-bezier(.2, .7, .2, 1);
+}
+
+.search-form:focus-within {
+    border-color: #583b25;
+}
+
+.pills a {
+    transition: color .22s ease, background-color .22s ease,
+        border-color .22s ease, transform .2s cubic-bezier(.2, .7, .2, 1);
+}
+
+.flora-site-footer .flora-footer-column a {
+    transition: color .22s ease, opacity .22s ease;
+}
+
+@media (min-width: 761px) {
+    .search-form:focus-within input.fc {
+        width: clamp(150px, 17vw, 220px);
+    }
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .pills a:hover {
+        transform: translateY(-1px);
+    }
+
+    .flora-site-footer .flora-footer-column a:hover {
+        opacity: .78;
+    }
+}
+
+.grid > .product-card:nth-child(5) { animation-delay: .2s; }
+.grid > .product-card:nth-child(6) { animation-delay: .25s; }
+.grid > .product-card:nth-child(7) { animation-delay: .3s; }
+.grid > .product-card:nth-child(8) { animation-delay: .35s; }
+
+@media (hover: none) {
+    .card.product-card:hover {
+        transform: none;
+        box-shadow: 0 0 0 1px rgba(20, 20, 20, .07);
+    }
+
+    .card.product-card:hover .ph,
+    .card.product-card:hover .ph img {
+        transform: none;
+        filter: none;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    ::view-transition-old(root),
+    ::view-transition-new(root) {
+        animation: none !important;
+    }
+
+    .flora-site-footer.reveal-pending,
+    .flora-admin .admin-content > .admin-card.reveal-pending,
+    .flora-admin .admin-page-footer.reveal-pending {
+        opacity: 1;
+        transform: none;
+        transition: none;
+    }
+
+    .flora-alert,
+    #cart-count.is-updated {
+        animation: none;
+    }
+}
+
+/* === Flora ultra-premium motion system === */
+:root {
+    --flora-ease: cubic-bezier(.22, 1, .36, 1);
+    --flora-ease-soft: cubic-bezier(.2, .7, .2, 1);
+    --flora-motion-fast: 180ms;
+    --flora-motion-medium: 320ms;
+    --flora-motion-slow: 620ms;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body.flora-motion-ready {
+    animation: flora-page-enter var(--flora-motion-slow) var(--flora-ease) both;
+}
+
+@keyframes flora-page-enter {
+    from { opacity: .72; }
+    to { opacity: 1; }
+}
+
+/* Shared reveal primitives */
+.flora-reveal,
+.reveal-on-scroll,
+.flora-site-footer,
+.admin-content > .admin-card,
+.admin-page-footer {
+    will-change: opacity, transform;
+}
+
+.flora-reveal.reveal-pending,
+.reveal-on-scroll.reveal-pending {
+    opacity: 0;
+    transform: translate3d(0, 18px, 0);
+    transition:
+        opacity var(--flora-motion-medium) var(--flora-ease),
+        transform var(--flora-motion-slow) var(--flora-ease);
+}
+
+.flora-reveal.is-visible,
+.reveal-on-scroll.is-visible {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+}
+
+.flora-reveal[data-motion-delay="1"],
+.grid > .product-card:nth-child(2) { transition-delay: 60ms; }
+.flora-reveal[data-motion-delay="2"],
+.grid > .product-card:nth-child(3) { transition-delay: 120ms; }
+.flora-reveal[data-motion-delay="3"],
+.grid > .product-card:nth-child(4) { transition-delay: 180ms; }
+
+/* Header, navigation and dropdown */
+.flora-store-header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    transition:
+        box-shadow var(--flora-motion-medium) var(--flora-ease),
+        background-color var(--flora-motion-medium) ease,
+        transform var(--flora-motion-medium) var(--flora-ease);
+}
+
+.flora-store-header.is-scrolled {
+    box-shadow: 0 8px 28px rgba(70, 49, 43, .08);
+}
+
+.flora-header-brand,
+.flora-store-header .flora-header-nav,
+.flora-store-header .sp {
+    transition: opacity var(--flora-motion-medium) var(--flora-ease),
+        transform var(--flora-motion-medium) var(--flora-ease);
+}
+
+.flora-header-brand {
+    animation: flora-brand-enter 700ms var(--flora-ease) both;
+}
+
+@keyframes flora-brand-enter {
+    from { opacity: 0; transform: translateY(-5px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.flora-store-header .flora-header-nav > a,
+.flora-header-menu summary,
+.flora-store-header .flora-header-panel a {
+    position: relative;
+    transition:
+        color var(--flora-motion-fast) ease,
+        background-color var(--flora-motion-medium) ease,
+        opacity var(--flora-motion-fast) ease;
+}
+
+.flora-store-header .flora-header-nav > a:not(.flora-header-sale)::after,
+.flora-header-menu summary::before {
+    position: absolute;
+    right: 0;
+    bottom: 4px;
+    left: 0;
+    height: 1px;
+    background: #702d35;
+    content: "";
+    transform: scaleX(0);
+    transform-origin: right;
+    transition: transform var(--flora-motion-medium) var(--flora-ease);
+}
+
+.flora-store-header .flora-header-nav > a:hover::after,
+.flora-store-header .flora-header-nav > a[aria-current]::after,
+.flora-header-menu summary:hover::before,
+.flora-header-menu.is-current > summary::before,
+.flora-header-menu[open] > summary::before {
+    transform: scaleX(1);
+    transform-origin: left;
+}
+
+.flora-header-menu[open] .flora-header-panel {
+    animation: flora-dropdown-in 220ms var(--flora-ease) both;
+}
+
+@keyframes flora-dropdown-in {
+    from { opacity: 0; transform: translateY(-6px) scale(.985); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.search-submit,
+.cart-link,
+.flora-account-icon {
+    transition:
+        transform var(--flora-motion-fast) var(--flora-ease),
+        color var(--flora-motion-fast) ease,
+        background-color var(--flora-motion-fast) ease;
+}
+
+.search-submit:hover,
+.flora-account-icon:hover {
+    transform: translateY(-2px);
+}
+
+.cart-link:active,
+.search-submit:active,
+.flora-account-icon:active {
+    transform: scale(.96);
+}
+
+#cart-count.is-updated {
+    animation: flora-cart-count-pop .42s var(--flora-ease) both;
+}
+
+/* Hero and editorial imagery */
+.hero-copy .eyebrow,
+.hero-copy h1,
+.hero-copy > p,
+.hero-copy .btn,
+.hero-image-primary,
+.hero-image-secondary,
+.flora-banner-frame:not([hidden]) {
+    animation-duration: var(--flora-motion-slow);
+    animation-timing-function: var(--flora-ease);
+    animation-fill-mode: both;
+}
+
+.flora-banner-frame:not([hidden]) .flora-banner-copy,
+.hero-copy .eyebrow {
+    animation: flora-editorial-enter 700ms 80ms var(--flora-ease) both;
+}
+
+.flora-banner-frame:not([hidden]) .flora-banner-title,
+.hero-copy h1 {
+    animation: flora-editorial-enter 820ms 140ms var(--flora-ease) both;
+}
+
+.flora-banner-frame:not([hidden]) .flora-banner-description,
+.hero-copy > p {
+    animation: flora-editorial-enter 820ms 220ms var(--flora-ease) both;
+}
+
+.flora-banner-frame:not([hidden]) .flora-banner-actions,
+.hero-copy .btn {
+    animation: flora-editorial-enter 680ms 300ms var(--flora-ease) both;
+}
+
+@keyframes flora-editorial-enter {
+    from { opacity: 0; transform: translateY(14px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.hero-image-primary,
+.hero-image-secondary {
+    animation: flora-image-enter 900ms var(--flora-ease) both;
+}
+
+@keyframes flora-image-enter {
+    from { opacity: 0; transform: scale(1.025); }
+    to { opacity: 1; transform: scale(1); }
+}
+
+/* Product cards and gallery */
+.grid > .product-card {
+    transition:
+        transform var(--flora-motion-medium) var(--flora-ease),
+        box-shadow var(--flora-motion-medium) var(--flora-ease),
+        border-color var(--flora-motion-medium) ease;
+}
+
+.card.product-card .ph {
+    overflow: hidden;
+}
+
+.card.product-card .ph img {
+    transition:
+        transform 520ms var(--flora-ease),
+        filter 320ms ease,
+        opacity 240ms ease;
+}
+
+.card.product-card:hover .ph img,
+.card.product-card:focus-within .ph img {
+    transform: scale(1.035);
+}
+
+.card.product-card .tag,
+.flora-sale-badge {
+    animation: flora-badge-enter 420ms 180ms var(--flora-ease) both;
+}
+
+@keyframes flora-badge-enter {
+    from { opacity: 0; transform: translateY(-4px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.flora-thumbnail,
+.flora-variant-choice,
+.size-option,
+.color-option {
+    transition:
+        border-color var(--flora-motion-fast) ease,
+        background-color var(--flora-motion-fast) ease,
+        transform var(--flora-motion-fast) var(--flora-ease),
+        box-shadow var(--flora-motion-fast) ease;
+}
+
+.flora-thumbnail:hover,
+.flora-variant-choice:hover,
+.size-option:hover,
+.color-option:hover {
+    transform: translateY(-1px);
+}
+
+.flora-variant-choice[aria-pressed="true"],
+.flora-thumbnail.is-active,
+.size-option.active {
+    animation: flora-selection-pop 220ms var(--flora-ease) both;
+}
+
+@keyframes flora-selection-pop {
+    0% { transform: scale(.96); }
+    100% { transform: scale(1); }
+}
+
+/* Buttons, dialogs and overlays */
+button,
+.btn,
+.button,
+.tv3-button,
+a.button,
+a.btn {
+    transition:
+        color var(--flora-motion-fast) ease,
+        background-color var(--flora-motion-fast) ease,
+        border-color var(--flora-motion-fast) ease,
+        box-shadow var(--flora-motion-fast) ease,
+        transform var(--flora-motion-fast) var(--flora-ease);
+}
+
+button:not(:disabled):active,
+.btn:active,
+.button:active,
+.tv3-button:active {
+    transform: translateY(1px) scale(.985);
+}
+
+dialog,
+.flora-chat-panel,
+.flora-alert,
+.flash-message {
+    transition:
+        opacity var(--flora-motion-medium) var(--flora-ease),
+        transform var(--flora-motion-medium) var(--flora-ease);
+}
+
+dialog[open] {
+    animation: flora-dialog-in 320ms var(--flora-ease) both;
+}
+
+dialog[open]::backdrop {
+    animation: flora-backdrop-in 280ms ease both;
+}
+
+@keyframes flora-dialog-in {
+    from { opacity: 0; transform: translateY(12px) scale(.985); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes flora-backdrop-in {
+    from { opacity: 0; backdrop-filter: blur(0); }
+    to { opacity: 1; backdrop-filter: blur(3px); }
+}
+
+.flora-chat-panel {
+    transform-origin: bottom right;
+}
+
+.flora-chat-panel:not([hidden]) {
+    animation: flora-chat-open 300ms var(--flora-ease) both;
+}
+
+@keyframes flora-chat-open {
+    from { opacity: 0; transform: translateY(10px) scale(.97); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* Cart, checkout and form feedback */
+.flora-cart-item,
+.flora-checkout-item,
+.flora-checkout-form fieldset,
+.flora-checkout-summary,
+.flora-cart-coupon-row {
+    transition:
+        opacity var(--flora-motion-medium) var(--flora-ease),
+        transform var(--flora-motion-medium) var(--flora-ease),
+        border-color var(--flora-motion-fast) ease;
+}
+
+.flora-cart-item.is-removing {
+    opacity: 0;
+    transform: translateX(-18px) scale(.985);
+}
+
+.flora-cart-quantity button,
+.js-cart-qty-dec,
+.js-cart-qty-inc,
+.flora-quantity-button {
+    transition: background-color var(--flora-motion-fast) ease,
+        transform var(--flora-motion-fast) var(--flora-ease);
+}
+
+.flora-cart-quantity button:active,
+.js-cart-qty-dec:active,
+.js-cart-qty-inc:active {
+    transform: scale(.88);
+}
+
+.flora-checkout-form input,
+.flora-checkout-form textarea,
+.flora-checkout-form select,
+.flora-cart-coupon-form input {
+    transition:
+        border-color var(--flora-motion-fast) ease,
+        box-shadow var(--flora-motion-fast) ease,
+        background-color var(--flora-motion-fast) ease;
+}
+
+.flora-checkout-form input:focus,
+.flora-checkout-form textarea:focus,
+.flora-checkout-form select:focus,
+.flora-cart-coupon-form input:focus {
+    box-shadow: 0 0 0 3px rgba(112, 45, 53, .08);
+}
+
+button.is-loading {
+    position: relative;
+    pointer-events: none;
+    opacity: .72;
+}
+
+button.is-loading::after {
+    width: 14px;
+    height: 14px;
+    margin-left: 8px;
+    display: inline-block;
+    border: 2px solid currentColor;
+    border-right-color: transparent;
+    border-radius: 50%;
+    content: "";
+    vertical-align: -2px;
+    animation: flora-spin 700ms linear infinite;
+}
+
+@keyframes flora-spin {
+    to { transform: rotate(360deg); }
+}
+
+/* Skeleton and back-to-top */
+.flora-skeleton {
+    position: relative;
+    overflow: hidden;
+    background: #eee8e4;
+}
+
+.flora-skeleton::after {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,.72), transparent);
+    content: "";
+    transform: translateX(-100%);
+    animation: flora-shimmer 1.35s ease-in-out infinite;
+}
+
+@keyframes flora-shimmer {
+    to { transform: translateX(100%); }
+}
+
+.flora-back-to-top {
+    position: fixed;
+    right: 24px;
+    bottom: 24px;
+    z-index: 90;
+    width: 42px;
+    height: 42px;
+    display: grid;
+    place-items: center;
+    border: 1px solid #eadfd9;
+    border-radius: 50%;
+    background: rgba(255, 253, 251, .94);
+    color: #702d35;
+    box-shadow: 0 8px 22px rgba(70, 49, 43, .12);
+    cursor: pointer;
+    opacity: 0;
+    transform: translateY(10px) scale(.92);
+    pointer-events: none;
+    transition:
+        opacity 220ms ease,
+        transform 280ms var(--flora-ease),
+        background-color 180ms ease;
+}
+
+.flora-back-to-top.is-visible {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    pointer-events: auto;
+}
+
+.flora-back-to-top:hover {
+    background: #702d35;
+    color: #fff;
+}
+
+.flora-chat + .flora-back-to-top {
+    bottom: 82px;
+}
+
+/* Admin inherits the same timing language */
+.flora-admin .admin-stat,
+.flora-admin .dashboard-panel {
+    transition:
+        transform 300ms var(--flora-ease),
+        box-shadow 300ms var(--flora-ease);
+}
+
+@media (max-width: 760px) {
+    .flora-store-header {
+        backdrop-filter: blur(8px);
+    }
+
+    .flora-back-to-top {
+        right: 14px;
+        bottom: 14px;
+    }
+
+    .flora-chat + .flora-back-to-top {
+        bottom: 76px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    body.flora-motion-ready,
+    .flora-reveal.reveal-pending,
+    .reveal-on-scroll.reveal-pending,
+    .flora-store-header,
+    .flora-header-brand,
+    .flora-header-menu[open] .flora-header-panel,
+    dialog[open],
+    dialog[open]::backdrop,
+    .flora-chat-panel:not([hidden]),
+    .flora-skeleton::after,
+    button.is-loading::after,
+    .flora-back-to-top {
+        animation: none !important;
+        transition: none !important;
+    }
+
+    .flora-reveal.reveal-pending,
+    .reveal-on-scroll.reveal-pending {
+        opacity: 1;
+        transform: none;
+    }
+
+    .flora-banner-frame,
+    .flora-banner-frame img,
+    .flora-banner-dots button {
+        animation: none !important;
+        transition: none !important;
+    }
+}
